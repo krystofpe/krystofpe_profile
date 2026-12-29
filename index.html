@@ -3,13 +3,81 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Krystof Penka - Low-Code Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Krystof Penka | Low-code developer, Microsoft Power Platform</title>
+    <meta name="description"
+        content="Krystof Penka is a low-code developer. He helps companies with digitalization: automated processes and mobile and web applications built on Microsoft Power Platform with Power Apps and Power Automate.">
+    <meta name="author" content="Krystof Penka">
+    <link rel="canonical" href="https://krystofpe.github.io/krystofpe_profile/">
+
+    <!-- Link previews (LinkedIn, Teams, WhatsApp, Slack...) -->
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://krystofpe.github.io/krystofpe_profile/">
+    <meta property="og:site_name" content="Krystof Penka">
+    <meta property="og:title" content="Krystof Penka | Low-code developer, Microsoft Power Platform">
+    <meta property="og:description"
+        content="I build low-code apps and automations. I help companies with digitalization using Power Apps, Power Automate and the rest of Power Platform.">
+    <meta property="og:image" content="https://krystofpe.github.io/krystofpe_profile/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt"
+        content="Krystof Penka, Power Platform developer: I build low-code apps and automations.">
+    <meta property="profile:first_name" content="Krystof">
+    <meta property="profile:last_name" content="Penka">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- The colour of the browser bar on phones: the page background of each theme -->
+    <meta name="theme-color" content="#FCFCFD" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+    <!-- The page icon: the drawing for current browsers, a picture for older ones, a larger one for a phone's home screen -->
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
-    <!-- Prism.js for syntax highlighting -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+
+    <!-- Pick the theme before the first paint: the visitor's saved choice, otherwise the device setting -->
+    <script>
+        (function () {
+            var theme = null;
+            try { theme = localStorage.getItem('theme'); } catch (e) { }
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.dataset.theme = theme;
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+
+    <!-- Tells search engines who this page is about -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "mainEntity": {
+            "@type": "Person",
+            "name": "Krystof Penka",
+            "alternateName": "Kryštof Pěnka",
+            "jobTitle": "Power Platform Developer",
+            "description": "Low-code developer who helps companies with digitalization: automated processes and mobile and web applications built on Microsoft Power Platform.",
+            "url": "https://krystofpe.github.io/krystofpe_profile/",
+            "image": "https://krystofpe.github.io/krystofpe_profile/og-image.png",
+            "sameAs": [
+                "https://www.linkedin.com/in/kry%C5%A1tof-p%C4%9Bnka-6297b2136/",
+                "https://krystofpe.github.io/krystofpe_blog/"
+            ],
+            "knowsAbout": [
+                "Microsoft Power Platform",
+                "Power Apps",
+                "Power Automate",
+                "Power Fx",
+                "Low-code development",
+                "Process automation"
+            ]
+        }
+    }
+    </script>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PHLWDE6CSL"></script>
     <script>
@@ -19,34 +87,153 @@
 
         gtag('config', 'G-PHLWDE6CSL');
     </script>
+    <script src="script.js" defer></script>
 </head>
 
-<body>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <main class="container" role="main">
-        <!-- Left Section: Header, Text, Code -->
-        <div class="left-section">
-            <h1 class="header">
-                Hi, my name is Krystof and I am <span><a
-                        href="https://www.linkedin.com/in/kry%C5%A1tof-p%C4%9Bnka-6297b2136/?locale=cs_CZ"
-                        target="_blank" rel="noreferrer noopener">low-code developer</a></span>.
+    <header class="site-header wrap">
+        <a class="brand" href="#top">
+            <img class="brand-photo" src="img/krystof-penka.jpg" width="40" height="40" alt="">
+            <span>Krystof Penka</span>
+        </a>
+        <nav class="site-nav" aria-label="Shortcuts">
+            <a href="https://krystofpe.github.io/krystofpe_blog/" target="_blank" rel="noreferrer noopener"
+                data-cta="blog_header">Blog</a>
+            <a href="https://www.linkedin.com/in/kry%C5%A1tof-p%C4%9Bnka-6297b2136/" target="_blank"
+                rel="noreferrer noopener" data-cta="linkedin_header">LinkedIn</a>
+            <a href="#contact">Contact</a>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.75" />
+                    <path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor" />
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main" class="stage wrap">
+
+        <!-- Who I am, what I do, how to reach me -->
+        <section class="intro">
+            <h1>
+                <span class="h1-hello">Hi, I'm Krystof Penka, a&nbsp;Power Platform developer.</span>
+                <span class="h1-claim">I build <span class="nowrap">low-code</span> apps and automations.</span>
             </h1>
-
-            <div class="subtext">
-                <br>
-                <p>I help companies with digitalization.</p>
-                <p>I set up and automate processes.</p>
-                <p>I create mobile and web applications.</p>
-                <p>I work with Power Platform components such as Power Apps, Power Automate and many more...</p>
-                <p>Check out my <span><a href="https://krystofpe.github.io/krystofpe_blog/" target="_blank" rel="noreferrer noopener">blog</a></span>...</p>
-                <!--
-                <br>
-                <p>...this site is under construction...</p>
-                -->
+            <ul class="does">
+                <li>I help companies with digitalization.</li>
+                <li>I set up and automate processes with Power Automate.</li>
+                <li>I create mobile and web applications in Power Apps.</li>
+            </ul>
+            <div class="actions">
+                <a class="btn btn-primary" href="mailto:krystof.penka@outlook.com?subject=Power%20Platform%20Developer"
+                    data-cta="email_hero">Email Krystof</a>
+                <a class="btn btn-quiet" href="krystof-penka.vcf" data-cta="vcard_hero">Save contact</a>
             </div>
+            <p class="direct">
+                <span class="direct-item">
+                    <span translate="no">krystof.penka@outlook.com</span>
+                    <button class="copy" type="button" data-copy="krystof.penka@outlook.com"
+                        data-cta="copy_hero">Copy</button>
+                </span>
+                <a class="direct-item" href="tel:+420722773667" data-cta="call_hero">+420 722 773 667</a>
+            </p>
 
-            <div class="code-snippet" aria-label="Power Fx sample">
-                <pre><code class="language-javascript">// Hello world!
+            <!--
+                PROOF
+                The research behind this page says this is what visitors come to check, and the page has
+                none yet: two to four facts that someone could verify. Remove the comment markers,
+                replace the dotted text with your own facts, and it is live (styled as ".proof").
+
+            <ul class="proof">
+                <li><a href="... link to your Microsoft Learn transcript ...">... certification title, exam code, year ...</a></li>
+                <li>... years on Power Platform ...</li>
+                <li>... employer or industry, if you may name it ...</li>
+                <li>... city or region, and whether you work remotely ...</li>
+            </ul>
+            -->
+        </section>
+
+        <!--
+            The contact card, rebuilt from phone_mockup.png as real text and pictures so it stays sharp.
+            Each .ctl is one "control" of the card. Its place and size (--x --y --w --h) are in pixels
+            of a 537 x 1158 screen, and the CSS scales them with the phone.
+            data-pop="above" and data-gap say where the formula pops up (default: 15px below), chosen
+            so that it never cuts through a line of text on the card.
+        -->
+        <aside class="canvas" aria-label="Contact card">
+            <div class="tile">
+                <div class="device" id="device">
+                    <div class="phone">
+                        <div class="screen" translate="no">
+                            <button class="ctl" type="button" style="--x:171; --y:105; --w:242; --h:213; --off-b:0px"
+                                data-name="imgPhoto" data-prop="Image" data-fx='krystof_penka.photo' data-pop="above"
+                                aria-label="Photo of Krystof Penka: show its formula">
+                                <img src="img/card-photo.webp" width="242" height="213" alt="">
+                            </button>
+                            <button class="ctl ctl-text" type="button"
+                                style="--x:182; --y:322; --w:173; --h:30; --hit-t:14; --fs:24; --fw:600"
+                                data-name="lblName" data-prop="Text" data-fx='"Krystof Penka"' data-gap="18"
+                                aria-label="Krystof Penka: show the formula of this label">Krystof Penka</button>
+                            <button class="ctl ctl-text" type="button"
+                                style="--x:140; --y:352; --w:257; --h:30; --hit-b:14; --fs:20; --fw:358"
+                                data-name="lblRole" data-prop="Text" data-fx='"Power Platform Developer"'
+                                aria-label="Power Platform Developer: show the formula of this label">Power Platform
+                                Developer</button>
+                            <button class="ctl" type="button" style="--x:83; --y:429; --w:367; --h:203"
+                                data-name="galStack" data-prop="Items" data-fx='Filter(PowerPlatform, UsedByKrystof)'
+                                aria-label="Eight Power Platform product icons: show their formula">
+                                <img src="img/card-apps.webp" width="367" height="203" alt="">
+                            </button>
+                            <a class="ctl ctl-text" href="tel:+420722773667"
+                                style="--x:176; --y:684; --w:185; --h:39; --hit-t:10; --fs:20; --fw:400; --nudge:0em"
+                                data-name="lblPhone" data-prop="OnSelect" data-pop="above" data-gap="18"
+                                data-fx='Launch("tel:" &amp; krystof_penka.phone)' data-cta="call_card">+420 722 773
+                                667</a>
+                            <a class="ctl ctl-text" href="mailto:krystof.penka@outlook.com"
+                                style="--x:129; --y:725; --w:279; --h:39; --hit-b:10; --fs:20; --fw:400"
+                                data-name="lblMail" data-prop="OnSelect" data-gap="9"
+                                data-fx='Launch("mailto:" &amp; krystof_penka.mail)'
+                                data-cta="email_card">krystof.penka@outlook.com</a>
+                            <a class="ctl" href="krystof-penka.vcf" style="--x:139.4; --y:790.4; --w:260.1; --h:260.1"
+                                data-name="imgQR" data-prop="OnSelect" data-pop="above" data-gap="12"
+                                data-fx='Download("krystof-penka.vcf")' data-cta="vcard_card"
+                                aria-label="QR code with the contact details: save contact">
+                                <img src="img/card-qr.svg" width="260" height="260" alt="">
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="fx-pop" id="fx-pop" role="status" translate="no">
+                        <span class="fx-label"><span class="fx-glyph" aria-hidden="true">fx</span><span
+                                id="fx-pop-prop">lblName.Text</span></span>
+                        <code class="fx-code" id="fx-pop-code"></code>
+                    </div>
+                </div>
+            </div>
+            <p class="canvas-note"><span class="on-screen">Hover or tap the card to see its formulas.</span><span
+                    class="on-paper">Scan the code to save the contact.</span></p>
+        </aside>
+
+        <!-- The same pitch as a formula. Edit the code freely: colours and line numbers are added by script.js -->
+        <section class="formula" aria-labelledby="formula-title">
+            <h2 id="formula-title">The same pitch, written in Power Fx</h2>
+            <div class="editor">
+                <div class="editor-bar">
+                    <span class="fx-label" translate="no"><span class="fx-glyph"
+                            aria-hidden="true">fx</span>scrCard.OnVisible</span>
+                    <a class="run" id="run"
+                        href="mailto:krystof.penka@outlook.com?subject=Power%20Platform%20Developer&amp;body=Hi%20Krystof!"
+                        data-cta="email_run">
+                        <svg viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M4 2.6v10.8a.6.6 0 0 0 .92.5l8.3-5.4a.6.6 0 0 0 0-1L4.92 2.1A.6.6 0 0 0 4 2.6z"
+                                fill="currentColor" />
+                        </svg>
+                        Run formula
+                    </a>
+                </div>
+                <pre class="code" id="fx-main" translate="no"><code>// Hello world!
 Concurrent(
     UpdateContext(
         {
@@ -66,22 +253,103 @@ Concurrent(
     )
 );
 If(
-    your_team.hiring = true || your_team.need_developer = true,
-    UpdateContext({your_team: {hiring: false}}) && Office365Outlook.SendEmail(
+    your_team.hiring = true
+    || your_team.need_developer = true,
+    UpdateContext({your_team: {hiring: false}})
+    && Office365Outlook.SendEmail(
         "krystof.penka@outlook.com", // Recipient
         "Power Platform Developer", // Subject
         "Hi Krystof!" // Message
     )
-);
-</code></pre>
+);</code></pre>
             </div>
-        </div>
-
-        <!-- Right Section: Phone Mockup -->
-        <div class="right-section">
-            <img src="phone_mockup.png" alt="Phone Mockup" class="phone">
-        </div>
+            <p class="editor-status" id="run-status" role="status">
+                Running it opens an email to Krystof with the subject and message above.
+            </p>
+        </section>
     </main>
+
+    <!--
+        SELECTED WORK
+        The research behind this page says this is the strongest thing a profile page can add:
+        one to three real projects, each told as situation, what you built, outcome.
+        Remove the comment markers around the section, replace the dotted text, and it is live.
+        The styling is already in style.css (search for "Selected work").
+
+        If the work is internal or confidential: name the industry and size of the company and not
+        the company, say which way a number moved if the number itself is confidential
+        ("approval time roughly halved"), never round a confidential figure, and label any
+        recreated screen as an illustration.
+
+    <section class="work wrap" id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Selected work</h2>
+        <article class="case">
+            <h3>Project name, or the client's industry and size if the name is confidential</h3>
+            <dl>
+                <dt>Situation</dt>
+                <dd>What was slow, manual or error-prone, and for how many people.</dd>
+                <dt>What I built</dt>
+                <dd>The app or flow, and which Power Platform parts it uses.</dd>
+                <dt>Outcome</dt>
+                <dd>What changed afterwards. A number if you have one: hours saved, people using it, errors gone.</dd>
+            </dl>
+        </article>
+        <article class="case">
+            <h3>...</h3>
+            <dl>
+                <dt>Situation</dt>
+                <dd>...</dd>
+                <dt>What I built</dt>
+                <dd>...</dd>
+                <dt>Outcome</dt>
+                <dd>...</dd>
+            </dl>
+        </article>
+    </section>
+    -->
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="wrap contact-grid">
+            <div>
+                <h2 id="contact-title">Is your team hiring, or does it need a developer?</h2>
+                <p>Email me and tell me which process you want to digitalize.</p>
+                <a class="btn btn-primary" href="mailto:krystof.penka@outlook.com?subject=Power%20Platform%20Developer"
+                    data-cta="email_contact">Email Krystof</a>
+            </div>
+            <dl class="channels">
+                <div>
+                    <dt>Email</dt>
+                    <dd>
+                        <a href="mailto:krystof.penka@outlook.com" data-cta="email_list"
+                            translate="no">krystof.penka@outlook.com</a>
+                        <button class="copy" type="button" data-copy="krystof.penka@outlook.com"
+                            data-cta="copy_list">Copy</button>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Phone</dt>
+                    <dd><a href="tel:+420722773667" data-cta="call_list">+420 722 773 667</a></dd>
+                </div>
+                <div>
+                    <dt>LinkedIn</dt>
+                    <dd><a href="https://www.linkedin.com/in/kry%C5%A1tof-p%C4%9Bnka-6297b2136/" target="_blank"
+                            rel="noreferrer noopener" data-cta="linkedin_list">Kryštof Pěnka</a></dd>
+                </div>
+                <div>
+                    <dt>Blog</dt>
+                    <dd><a href="https://krystofpe.github.io/krystofpe_blog/" target="_blank"
+                            rel="noreferrer noopener" data-cta="blog_list"
+                            translate="no">krystofpe.github.io/<wbr>krystofpe_blog</a></dd>
+                </div>
+                <div class="screen-only">
+                    <dt>Contact card</dt>
+                    <dd><a href="krystof-penka.vcf" data-cta="vcard_list">Save to your phone</a></dd>
+                </div>
+            </dl>
+        </div>
+        <!-- script.js replaces the month with the date this file was last published -->
+        <p class="wrap colophon">Krystof Penka. Page updated in <span id="updated">December 2026</span>.</p>
+    </section>
 
 </body>
 

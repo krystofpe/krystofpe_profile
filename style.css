@@ -1,186 +1,1312 @@
-/* General styling for the page */
+/* ==========================================================================
+   Krystof Penka, profile page
+   Contents: fonts, colours, base, header, intro, contact card, formula panel,
+   selected work, contact, small screens, motion, paper
+   ========================================================================== */
+
+/* ---------- Fonts (hosted here, nothing loaded from other sites) ---------- */
+
+@font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("fonts/bricolage-grotesque-latin.woff2") format("woff2");
+    font-weight: 200 800;
+    font-stretch: 75% 100%;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+    font-weight: 200 800;
+    font-stretch: 75% 100%;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Only the Czech letters with a háček or a ring (č ď ě ň ř š ť ů ž). It comes after the
+   file above, so it wins for these letters: "Kryštof Pěnka" then costs 17 KB, not 54 KB. */
+@font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("fonts/bricolage-grotesque-czech.woff2") format("woff2");
+    font-weight: 200 800;
+    font-stretch: 75% 100%;
+    font-display: swap;
+    unicode-range: U+010C-010F, U+011A-011B, U+0147-0148, U+0158-0159, U+0160-0161, U+0164-0165, U+016E-016F, U+017D-017E;
+}
+
+@font-face {
+    font-family: "Cascadia Code";
+    src: url("fonts/cascadia-code-latin.woff2") format("woff2");
+    font-weight: 200 700;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Cascadia Code";
+    src: url("fonts/cascadia-code-latin-ext.woff2") format("woff2");
+    font-weight: 200 700;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* The typeface of the contact card itself (Power Apps' default). Letters, digits and
+   basic punctuation only: it is used for the four lines of text on the card. */
+@font-face {
+    font-family: "Open Sans";
+    src: url("fonts/open-sans-basic-latin.woff2") format("woff2");
+    font-weight: 300 800;
+    font-display: swap;
+    unicode-range: U+0020-007E;
+}
+
+/* ---------- Colours ----------
+   One grey scale with a little blue in it (Radix "slate"), and one blue used at
+   two strengths: deep for the main button and links, brighter for what is
+   selected or focused. Nothing else on the page has colour, so the contact card
+   stays the most colourful thing on it.
+   There are two sets: light here, dark right below. */
+
+:root {
+    color-scheme: light;
+
+    --paper: #FCFCFD;
+    --panel: #F0F0F3;
+    --panel-ring: rgb(0 0 0 / .05);
+    --surface: #FFFFFF;
+    --line: #D9D9E0;
+    --ink: #1C2024;
+    --ink-soft: #60646C;
+
+    --link: #33466A;
+    --select: #3F6AB5;
+
+    /* the main button */
+    --cta-bg: #33466A;
+    --cta-bg-hover: #283A5A;
+    --cta-ink: #FFFFFF;
+
+    /* the phone's frame */
+    --bezel: #1C2024;
+
+    /* the dark band at the foot of the page */
+    --band: #1C2024;
+    --band-ink: #EDEEF0;
+    --band-soft: #B0B4BA;
+    --band-line: rgb(255 255 255 / .14);
+    --band-cta-bg: #C3CCDA;
+    --band-cta-bg-hover: #D3DAE5;
+    --band-cta-ink: #141B29;
+
+    /* formula colours: three quiet hues taken from the product icons on the card */
+    --t-fn: #7B4574;
+    --t-string: #6F5416;
+    --t-bool: #37598F;
+    --t-quiet: #60646C;
+
+    --shadow-float: 0 0 0 1px rgb(0 0 0 / .07), 0 2px 4px -1px rgb(28 32 36 / .08), 0 14px 30px -8px rgb(28 32 36 / .2);
+    --shadow-phone: 0 0 0 1px rgb(0 0 0 / .12), 0 2px 4px rgb(28 32 36 / .1), 0 18px 30px -12px rgb(28 32 36 / .3), 0 44px 60px -30px rgb(28 32 36 / .3);
+
+    --font-sans: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace;
+
+    --gutter: clamp(20px, 5vw, 64px);
+}
+
+/* The dark set is for screens only: on paper the page is always light. */
+@media screen {
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+
+        --paper: #111113;
+        --panel: #1A1B1E;
+        --panel-ring: rgb(255 255 255 / .07);
+        --surface: #24262A;
+        --line: #2E3135;
+        --ink: #EDEEF0;
+        --ink-soft: #B0B4BA;
+
+        --link: #B4C2DA;
+        --select: #7C9FD6;
+
+        --cta-bg: #C3CCDA;
+        --cta-bg-hover: #D3DAE5;
+        --cta-ink: #141B29;
+
+        --bezel: #060607;
+
+        --band: #1A1B1E;
+
+        --t-fn: #D6AFCF;
+        --t-string: #D8C590;
+        --t-bool: #A3B9DC;
+        --t-quiet: #9BA1AB;
+
+        --shadow-float: 0 0 0 1px rgb(255 255 255 / .1), 0 14px 30px -8px rgb(0 0 0 / .65);
+        --shadow-phone: 0 0 0 1px rgb(255 255 255 / .16), 0 30px 50px -20px rgb(0 0 0 / .8);
+    }
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
     margin: 0;
-    padding: 0;
-    font-family: 'Arial', sans-serif;
-    background-color: #2d2d2d;
-    /* Updated to match the phone's background color */
-    color: #e0e0e0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.55;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Container for left and right sections */
-.container {
+img,
+svg {
+    display: block;
+}
+
+::selection {
+    background: color-mix(in srgb, var(--select) 28%, transparent);
+}
+
+/* Links: a thin underline that darkens when pointed at */
+a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    transition: text-decoration-color .15s ease, color .15s ease;
+}
+
+a:hover {
+    color: var(--link);
+    text-decoration-color: currentColor;
+}
+
+/* a phone number never breaks across two lines */
+a[href^="tel:"] {
+    white-space: nowrap;
+}
+
+:focus-visible {
+    outline: 2px solid var(--select);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+.skip-link {
+    position: absolute;
+    left: var(--gutter);
+    top: -4rem;
+    z-index: 10;
+    padding: .6rem 1rem;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 8px;
+}
+
+.skip-link:focus {
+    top: .75rem;
+    color: var(--paper);
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.125rem;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    letter-spacing: -.01em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.brand:hover {
+    color: inherit;
+}
+
+.brand-photo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--panel);
+    /* a hairline, so the photo keeps its edge on any background */
+    outline: 1px solid rgb(128 128 128 / .28);
+    outline-offset: -1px;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(.9rem, 2.4vw, 1.75rem);
+    font-size: 1rem;
+}
+
+.site-nav a {
+    padding-block: .5rem;
+    text-decoration-color: transparent;
+}
+
+.site-nav a:hover {
+    text-decoration-color: currentColor;
+}
+
+.theme-toggle {
+    display: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-right: -8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+/* the theme button and the hint under the card need script.js, so they only show when it runs */
+.js .theme-toggle {
+    display: grid;
+}
+
+.theme-toggle:hover {
+    background: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+
+.theme-toggle svg {
+    width: 22px;
+    height: 22px;
+    transition: rotate .3s ease;
+}
+
+.theme-toggle[aria-pressed="true"] svg {
+    rotate: 180deg;
+}
+
+/* ---------- Stage: intro and formula on the left, the card on the right ---------- */
+
+.stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 31vw, 392px);
+    grid-template-areas:
+        "intro   canvas"
+        "formula canvas";
+    column-gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+}
+
+/* ---------- Intro ---------- */
+
+.intro {
+    grid-area: intro;
+    padding-top: clamp(20px, 12vh - 54px, 72px);
+}
+
+h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+/* who: one plain sentence */
+.h1-hello {
+    display: block;
+    max-width: 30em;
+    font-size: clamp(1.1875rem, 1rem + .75vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -.008em;
+    text-wrap: balance;
+}
+
+/* what: the one big line on the page */
+.h1-claim {
+    display: block;
+    margin-top: max(.2em, 12px);
+    /* grows with the width of the window, but holds back in a low one (a small laptop),
+       so the buttons and the address below it still fit on the first screen */
+    font-size: clamp(2.625rem, min(1.05rem + 6vw, 12.5vh), 5.75rem);
+    font-weight: 800;
+    font-stretch: 87%;
+    line-height: .96;
+    letter-spacing: -.016em;
+    text-wrap: balance;
+}
+
+/* three short lines of what that means */
+.does {
+    margin: clamp(1.5rem, 3.5vh, 2.25rem) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: clamp(1.125rem, 1rem + .45vw, 1.3125rem);
+    line-height: 1.35;
+    color: var(--ink-soft);
+}
+
+.does li {
+    /* when a line has to wrap, split it evenly: no single word left on its own */
+    text-wrap: balance;
+}
+
+.does li + li {
+    margin-top: .5em;
+}
+
+.actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 40px;
-    padding: clamp(20px, 5vw, 60px);
-    max-width: 1200px;
-    margin: 0 auto;
-    box-sizing: border-box;
+    align-items: center;
+    gap: .75rem;
+    margin-top: clamp(1.75rem, 4vh, 2.5rem);
 }
 
-/* Left section (header, text, and code snippet) */
-.left-section {
-    flex: 2;
-    min-width: 280px;
-    max-width: 700px;
-    padding-right: 20px;
-}
-
-/* Header styling */
-.header {
-    font-size: clamp(36px, 5vw, 52px);
-    font-weight: 600;
-    margin-bottom: 20px;
-    text-align: left;
-    color: #ffffff;
-}
-
-.header span {
-    text-decoration: underline;
-}
-
-.header span a {
-    color: inherit;
-    text-decoration: inherit;
-}
-
-.header span a:visited,
-.header span a:hover,
-.header span a:focus {
-    color: inherit;
-    text-decoration: inherit;
-}
-
-/* Subtext descriptions */
-.subtext {
-    font-size: 20px;
-    line-height: 1.6;
-    margin-bottom: 15px;
-    text-align: left;
-    color: #ffffff;
-}
-
-.subtext span {
-    text-decoration: underline;
-}
-
-.subtext span a {
-    color: #ffffff !important;
-    text-decoration: underline !important;
-}
-
-.subtext span a:visited,
-.subtext span a:hover,
-.subtext span a:focus {
-    color: #ffffff !important;
-    text-decoration: underline !important;
-}
-
-/* Code snippet styling */
-.code-snippet {
-    --code-snippet-width: 100%;
-    /* Default width */
-    width: var(--code-snippet-width);
-    max-width: 100%;
-    overflow: visible;
-    padding: 0;
-    background: #1c1c22;
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 1.5rem;
     border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-    box-sizing: border-box;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 14px;
-    color: #ffffff;
-    white-space: pre-line;
-    margin: 0;
-    text-align: left;
+    font-weight: 650;
+    font-size: 1.0625rem;
+    letter-spacing: -.005em;
+    text-decoration: none;
+    transition: background-color .15s ease, scale .1s ease;
 }
 
-/* Right section (phone mockup) */
-.right-section {
-    flex: 1;
-    min-width: 240px;
+.btn:active {
+    scale: .98;
+}
+
+.btn-primary,
+.btn-primary:hover {
+    color: var(--cta-ink);
+}
+
+.btn-primary {
+    background: var(--cta-bg);
+}
+
+.btn-primary:hover {
+    background: var(--cta-bg-hover);
+}
+
+.btn-quiet,
+.btn-quiet:hover {
+    color: var(--ink);
+}
+
+.btn-quiet {
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.btn-quiet:hover {
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+/* the address and the number in plain sight, for anyone whose "Email" button opens nothing */
+.direct {
     display: flex;
-    align-items: flex-start;
-    justify-content: flex-end;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .125rem 1.5rem;
+    margin: .875rem 0 0;
+    font-size: 1rem;
+    color: var(--ink-soft);
 }
 
-/* Phone image styling */
+.direct-item {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2.25rem;
+}
+
+.copy {
+    display: none;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 .6rem;
+    border: 0;
+    border-radius: 7px;
+    background: color-mix(in srgb, currentColor 11%, transparent);
+    color: inherit;
+    font: 600 .8125rem/1 var(--font-sans);
+    cursor: pointer;
+    transition: background-color .15s ease;
+}
+
+/* only shown when script.js can make it work */
+.js .copy {
+    display: inline-flex;
+}
+
+.copy:hover {
+    background: color-mix(in srgb, currentColor 19%, transparent);
+}
+
+/* facts someone could verify (ready for when the list in index.html is switched on) */
+.proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem 1.75rem;
+    margin: clamp(1.75rem, 4vh, 2.5rem) 0 0;
+    padding: 1rem 0 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+    font-size: 1rem;
+}
+
+/* ---------- Contact card: a drawn phone on a flat tile ---------- */
+
+.canvas {
+    grid-area: canvas;
+    position: sticky;
+    top: 20px;
+    /* In a low window (a small laptop) the space around the phone shrinks first,
+       so the phone itself can stay larger. */
+    --canvas-pad: clamp(10px, 9.6vh - 50px, 44px);
+    --tile-pad: clamp(16px, 5.6vh - 20px, 30px);
+    padding-top: var(--canvas-pad);
+}
+
+/* The tile and the formula panel are the same kind of surface. */
+.tile,
+.editor {
+    background: var(--panel);
+    box-shadow: inset 0 0 0 1px var(--panel-ring);
+}
+
+.tile {
+    display: grid;
+    justify-items: center;
+    padding: var(--tile-pad) clamp(20px, 2.6vw, 30px);
+    border-radius: 28px;
+}
+
+.device {
+    position: relative;
+    container-type: inline-size;
+    /* Never taller than the window, so the whole card is visible at once:
+       115px is the header above the tile plus the line of text below it. */
+    width: min(100%, 320px, calc((100dvh - 115px - var(--canvas-pad) - 2 * var(--tile-pad)) * .4728));
+    min-width: 212px;
+    aspect-ratio: 557 / 1178;
+}
+
+/* One unit (--u) is one pixel of the original card, scaled to the size of the phone. */
 .phone {
+    --u: calc(100cqi / 557);
+    position: absolute;
+    inset: 0;
+    padding: calc(10 * var(--u));
+    border-radius: calc(78 * var(--u));
+    background: var(--bezel);
+    box-shadow: var(--shadow-phone);
+}
+
+.screen {
+    position: relative;
     width: 100%;
-    max-width: 360px;
-    height: auto;
+    height: 100%;
+    border-radius: calc(68 * var(--u));
+    background: #fff;
+    color: #000;
+    font-family: "Open Sans", "Segoe UI", system-ui, sans-serif;
+    /* the card is white in both themes, so its selection boxes keep the blue that shows on white */
+    --select: #3F6AB5;
 }
 
-/* Wrap code inside the pre element */
-.code-snippet pre,
-.code-snippet pre[class*="language-"] {
-    white-space: pre-wrap !important;
-    overflow-wrap: break-word;
-    word-break: break-word;
-    max-width: 100%;
-    overflow-x: hidden;
+/* A control on the card. Place and size come from --x --y --w --h.
+   --hit-t and --hit-b make it easier to tap, upwards or downwards, without moving
+   what you see. On a small phone they grow a little more (--short), so that every
+   control stays at least 24px tall. */
+.ctl {
+    --short: max(0px, 24px - (var(--h) + var(--hit-t, 0) + var(--hit-b, 0)) * var(--u));
+    --pt: calc(var(--hit-t, 0) * var(--u) + var(--short) * min(1, var(--hit-t, 0)));
+    --pb: calc(var(--hit-b, 0) * var(--u) + var(--short) * min(1, var(--hit-b, 0)));
+    /* how far the selection box stands off the control
+       (--off-t and --off-b in index.html change that for the top or the bottom of one control) */
+    --off-x: 5px;
+    --off-y: 5px;
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u) - var(--pt));
+    width: calc(var(--w) * var(--u));
+    height: calc(var(--h) * var(--u) + var(--pt) + var(--pb));
     margin: 0;
-    padding: 20px;
-    background: transparent;
-    border-bottom-left-radius: 12px;
-    border-bottom-right-radius: 12px;
+    padding: var(--pt) 0 var(--pb);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 
-/* Optional: Customize the code text appearance */
-.code-snippet pre code,
-.code-snippet pre code[class*="language-"] {
-    font-family: Consolas, Monaco, 'Courier New', monospace;
-    font-size: clamp(12px, 3vw, 15px);
-    color: #ffffff;
+.ctl:hover {
+    color: inherit;
+}
+
+.ctl:focus-visible {
+    outline: none;
+}
+
+.ctl img {
+    width: 100%;
+    height: 100%;
+}
+
+.ctl-text {
+    /* lines of text sit close together: their box hugs them, so it never touches the next line */
+    --off-x: 7px;
+    --off-y: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* the nudge sits the letters, not their line, in the middle of the box */
+    padding-bottom: calc(var(--pb) + var(--nudge, .16em));
+    font-size: calc(var(--fs) * var(--u));
+    font-weight: var(--fw);
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* selection box */
+.ctl::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--pt) - var(--off-t, var(--off-y))) calc(0px - var(--off-x)) calc(var(--pb) - var(--off-b, var(--off-y)));
+    border: 1.5px solid var(--select);
+    opacity: 0;
+}
+
+/* eight handles, each centred on the line of the box; they get smaller with the phone */
+.ctl::after {
+    --hs: clamp(6px, calc(14 * var(--u)), 8px);
+    --handle: radial-gradient(circle closest-side, #fff 0 47%, var(--select) 60% 85%, transparent 97%);
+    --handle-mid: var(--handle);
+    content: "";
+    position: absolute;
+    inset: calc(var(--pt) - var(--off-t, var(--off-y)) + .75px - var(--hs) / 2) calc(.75px - var(--hs) / 2 - var(--off-x)) calc(var(--pb) - var(--off-b, var(--off-y)) + .75px - var(--hs) / 2);
+    opacity: 0;
+    background:
+        var(--handle) 0 0, var(--handle-mid) 50% 0, var(--handle) 100% 0,
+        var(--handle) 0 50%, var(--handle) 100% 50%,
+        var(--handle) 0 100%, var(--handle-mid) 50% 100%, var(--handle) 100% 100%;
+    background-size: var(--hs) var(--hs);
+    background-repeat: no-repeat;
+}
+
+/* a line of text gets six: one in the middle of its top or bottom edge would sit on the letters */
+.ctl-text::after {
+    --handle-mid: none;
+}
+
+/* selected by script.js on hover or tap; the keyboard focus works without it */
+.ctl.is-selected::before,
+.ctl.is-selected::after,
+.ctl:focus-visible::before,
+.ctl:focus-visible::after {
+    opacity: 1;
+}
+
+.ctl:focus-visible::before {
+    border-width: 2px;
+}
+
+/* the formula that pops up next to a selected control */
+.fx-pop {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    width: max-content;
+    max-width: max(calc(100% + 36px), 272px);
+    translate: -50% 4px;
+    display: grid;
+    gap: 7px;
+    padding: 10px 12px 11px;
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-float);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .14s ease, translate .14s ease, visibility .14s;
+}
+
+.fx-pop.is-open {
+    opacity: 1;
+    visibility: visible;
+    translate: -50% 0;
+}
+
+/* "fx" and the name of the property, as in the formula bar of Power Apps Studio */
+.fx-label {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .55em;
+    font: 450 12.5px/1 var(--font-mono);
+    color: var(--ink-soft);
+}
+
+.fx-glyph {
+    font: italic 600 1.2em/1 Georgia, "Times New Roman", serif;
+    color: var(--select);
+}
+
+.fx-code {
     display: block;
+    /* shrinks with the phone so a formula stays on one line */
+    font: 450 clamp(11px, 3.9cqi, 13px)/1.45 var(--font-mono);
+    white-space: pre-wrap;
     overflow-wrap: anywhere;
-    white-space: pre-wrap !important;
 }
 
-/* Responsive adjustments */
-@media (max-width: 900px) {
-    .container {
-        flex-direction: column;
-        align-items: stretch;
+.canvas-note {
+    display: none;
+    margin: .75rem auto 0;
+    font-size: .9375rem;
+    line-height: 1.4;
+    text-align: center;
+    color: var(--ink-soft);
+    text-wrap: balance;
+}
+
+.js .canvas-note {
+    display: block;
+}
+
+/* the line under the card has a second wording for a printed page */
+.on-paper {
+    display: none;
+}
+
+/* formula colours, shared by the pop-up and the big panel */
+.t-fn { color: var(--t-fn); }
+.t-string { color: var(--t-string); }
+.t-bool { color: var(--t-bool); }
+.t-comment,
+.t-op { color: var(--t-quiet); }
+
+/* ---------- Formula panel ---------- */
+
+.formula {
+    grid-area: formula;
+    margin-top: clamp(56px, 10vh, 104px);
+}
+
+h2 {
+    margin: 0;
+    font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    font-weight: 750;
+    font-stretch: 88%;
+    text-wrap: balance;
+}
+
+.editor {
+    container-type: inline-size;
+    margin-top: 1.5rem;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.editor-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 10px 10px 20px;
+    border-bottom: 1px solid var(--panel-ring);
+}
+
+.editor-bar .fx-label {
+    font-size: 13px;
+}
+
+/* a real link styled as a button: it opens the email the formula describes */
+.run {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 14px 0 11px;
+    border-radius: 10px;
+    background: var(--cta-bg);
+    font-weight: 650;
+    font-size: .9375rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .15s ease, scale .1s ease;
+}
+
+.run,
+.run:hover {
+    color: var(--cta-ink);
+}
+
+.run:hover {
+    background: var(--cta-bg-hover);
+}
+
+.run:active {
+    scale: .98;
+}
+
+.run svg {
+    width: 14px;
+    height: 14px;
+}
+
+.code {
+    margin: 0;
+    padding: 18px 0 20px;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    /* scale to fit: the longest line is about 49 characters wide */
+    font-size: clamp(11.5px, calc((100cqi - 80px) / 29.5), 14.5px);
+    line-height: 1.65;
+    tab-size: 4;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    counter-reset: line;
+}
+
+.code code {
+    font: inherit;
+}
+
+/* script.js wraps every line in .ln so it can carry a line number */
+.code .ln {
+    display: block;
+    position: relative;
+    padding-inline: 60px 20px;
+    counter-increment: line;
+}
+
+.code .ln::before {
+    content: counter(line);
+    position: absolute;
+    left: 0;
+    width: 40px;
+    text-align: right;
+    color: var(--t-quiet);
+}
+
+/* before script.js runs, or without JavaScript */
+.code > code:not(.is-ready) {
+    display: block;
+    padding-inline: 20px;
+}
+
+.editor-status {
+    margin: .75rem 0 0;
+    font-size: .9375rem;
+    line-height: 1.4;
+    color: var(--ink-soft);
+}
+
+.editor-status.is-running {
+    color: var(--ink);
+}
+
+/* narrow panel: two-space indents and no line numbers, so the letters can stay larger */
+@container (max-width: 520px) {
+    .code {
+        font-size: clamp(11px, calc((100cqi - 26px) / 27.2), 14px);
+        tab-size: 2;
     }
 
-    .left-section,
-    .right-section {
-        max-width: 100%;
-        padding-right: 0;
+    .code .ln {
+        padding-inline: 13px;
     }
 
-    .header,
-    .subtext {
-        text-align: center;
-    }
-
-    .right-section {
-        justify-content: center;
+    .code .ln::before {
+        display: none;
     }
 }
 
-@media (max-width: 600px) {
+/* ---------- Selected work (ready for when the section in index.html is switched on) ---------- */
+
+.work {
+    margin-top: clamp(72px, 12vh, 128px);
+}
+
+.case {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 1rem clamp(24px, 5vw, 72px);
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+}
+
+.case h3 {
+    margin: 0;
+    font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+    line-height: 1.12;
+    letter-spacing: -.015em;
+    font-weight: 700;
+    font-stretch: 90%;
+    text-wrap: balance;
+}
+
+.case dl {
+    display: grid;
+    grid-template-columns: 8.5em minmax(0, 1fr);
+    gap: .75rem 1rem;
+    margin: 0;
+}
+
+.case dt {
+    color: var(--ink-soft);
+}
+
+.case dd {
+    margin: 0;
+    max-width: 34em;
+}
+
+/* ---------- Contact ---------- */
+
+.contact {
+    margin-top: clamp(72px, 12vh, 128px);
+    padding-block: clamp(56px, 10vh, 104px) 28px;
+    background: var(--band);
+    color: var(--band-ink);
+
+    /* this band is dark in both themes, so here the main button and the links are light */
+    --cta-bg: var(--band-cta-bg);
+    --cta-bg-hover: var(--band-cta-bg-hover);
+    --cta-ink: var(--band-cta-ink);
+    --link: #C9D4E6;
+    --select: #9DB7E2;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 48px clamp(32px, 6vw, 96px);
+    align-items: end;
+}
+
+.contact h2 {
+    max-width: 13em;
+    font-size: clamp(2.125rem, 1.1rem + 3.4vw, 3.75rem);
+    line-height: 1;
+    letter-spacing: -.014em;
+    font-weight: 800;
+    font-stretch: 87%;
+}
+
+.contact-grid p {
+    max-width: 30em;
+    margin: 1.25rem 0 0;
+    color: var(--band-soft);
+    text-wrap: balance;
+}
+
+.contact .btn {
+    margin-top: 2rem;
+}
+
+.channels {
+    display: grid;
+    margin: 0;
+}
+
+.channels > div {
+    display: grid;
+    grid-template-columns: 6.5em minmax(0, 1fr);
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: .85rem;
+    border-top: 1px solid var(--band-line);
+}
+
+.channels > div:last-child {
+    border-bottom: 1px solid var(--band-line);
+}
+
+.channels dt {
+    font-size: .9375rem;
+    color: var(--band-soft);
+}
+
+.channels dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .75rem;
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.colophon {
+    margin-block: clamp(48px, 8vh, 88px) 0;
+    font-size: .875rem;
+    color: var(--band-soft);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 880px) {
+    .stage {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "intro"
+            "canvas"
+            "formula";
+    }
+
+    .canvas {
+        position: static;
+        padding-top: 48px;
+    }
+
+    .tile {
+        padding-block: 32px;
+    }
+
+    .device {
+        width: min(100%, 320px);
+    }
+
+    .contact-grid,
+    .case {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .site-nav a[href="#contact"] {
+        display: none;
+    }
+
+    .actions .btn {
+        flex: 1 1 100%;
+    }
+
+    .contact .btn {
+        display: flex;
+    }
+
+    /* the formula panel runs almost edge to edge, so its letters can stay readable */
+    .editor {
+        margin-inline: calc(8px - var(--gutter));
+        border-radius: 16px;
+    }
+
+    .editor-bar {
+        padding-left: 14px;
+    }
+
+    .channels > div,
+    .case dl {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .1rem;
+    }
+
+    .case dd {
+        margin-bottom: .5rem;
+    }
+}
+
+/* A small phone has no room for the name next to the links. The photo stays, the name is
+   in the first line of the page right below, and screen readers still read it here. */
+@media (max-width: 380px) {
+    .brand span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}
+
+/* ---------- Motion ----------
+   Nothing moves on its own. Hover and press answer quickly, and changing the
+   theme cross-fades (script.js asks the browser for that). */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: .22s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ---------- Paper ----------
+   Printed, or saved as a PDF, the page is two sheets: the profile with the contact
+   card (its QR code works on paper too), then the formula and the contact details.
+   Always in the light colours, and without anything that needs a click. */
+
+@page {
+    margin: 15mm;
+}
+
+@media print {
+    :root {
+        --gutter: 0px;
+    }
+
     body {
-        font-size: 16px;
+        background: #fff;
+        font-size: 11pt;
+        line-height: 1.5;
     }
 
-    .subtext {
-        font-size: 18px;
+    .wrap {
+        max-width: none;
     }
 
-    .code-snippet {
-        font-size: 12px;
+    a {
+        text-decoration: none;
     }
-}
 
-@media (max-width: 480px) {
-    .code-snippet {
-        font-size: 11px;
+    /* the menu, the buttons and everything else that only works on a screen */
+    .skip-link,
+    .site-header,
+    .actions,
+    .copy,
+    .run,
+    .editor-status,
+    .fx-pop,
+    .contact .btn,
+    .on-screen,
+    .screen-only {
+        display: none !important;
+    }
+
+    .ctl::before,
+    .ctl::after {
+        content: none;
+    }
+
+    /* the profile on the left and the card on the right, in the same proportion on any paper */
+    .stage {
+        display: block;
+    }
+
+    .intro {
+        float: left;
+        container-type: inline-size;
+        width: 58%;
+        margin-bottom: 26pt;
+        padding-top: 0;
+        break-inside: avoid;
+    }
+
+    .h1-hello {
+        font-size: 13pt;
+    }
+
+    /* three lines: the size follows the width of the column on paper narrower than A4 */
+    .h1-claim {
+        margin-top: 8pt;
+        font-size: 40pt;
+        font-size: min(40pt, 15cqi);
+    }
+
+    .does {
+        margin-top: 18pt;
+        font-size: 12pt;
+    }
+
+    .direct {
+        gap: 2pt 16pt;
+        margin-top: 16pt;
+        font-size: 11.5pt;
+        color: var(--ink);
+    }
+
+    .direct-item {
+        min-height: 0;
+    }
+
+    .canvas {
+        float: right;
+        position: static;
+        width: 36%;
+        margin-bottom: 26pt;
+        padding-top: 0;
+        break-inside: avoid;
+    }
+
+    .tile {
+        display: block;
+        padding: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    .device {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* the frame as a border: a border is printed even when backgrounds are switched off */
+    .phone {
+        padding: 0;
+        border: calc(10 * var(--u)) solid #1C2024;
+        background: none;
+        box-shadow: none;
+    }
+
+    .canvas .canvas-note {
+        display: block;
+        margin-top: 8pt;
+        font-size: 9.5pt;
+    }
+
+    .on-paper {
+        display: inline;
+    }
+
+    /* the formula stays in one piece, so it starts the second sheet */
+    .formula {
+        clear: both;
+        margin-top: 0;
+        break-inside: avoid;
+    }
+
+    h2 {
+        font-size: 19pt;
+        break-after: avoid;
+    }
+
+    .editor {
+        max-width: 140mm;
+        margin: 12pt 0 0;
+        border: 1px solid var(--line);
+        border-radius: 10pt;
+        background: none;
+        box-shadow: none;
+    }
+
+    .editor-bar {
+        padding: 7pt 14pt;
+        border-bottom-color: var(--line);
+    }
+
+    .editor-bar .fx-label {
+        font-size: 9.5pt;
+    }
+
+    .code {
+        padding-block: 9pt 10pt;
+        font-size: 9.5pt;
+        line-height: 1.5;
+    }
+
+    .work {
+        margin-top: 26pt;
+    }
+
+    .case {
+        break-inside: avoid;
+    }
+
+    /* the dark band becomes plain text */
+    .contact {
+        margin-top: 28pt;
+        padding-block: 0;
+        background: none;
+        color: var(--ink);
+        break-inside: avoid;
+        --band-soft: var(--ink-soft);
+        --band-line: var(--line);
+    }
+
+    /* two columns where the paper is wide enough for them, one where it is not */
+    .contact-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(70mm, 100%), 1fr));
+        gap: 16pt 28pt;
+        align-items: start;
+    }
+
+    .contact h2 {
+        font-size: 21pt;
+    }
+
+    .contact-grid p {
+        margin-top: 8pt;
+    }
+
+    .channels {
+        border-bottom: 1px solid var(--band-line);
+    }
+
+    .channels > div {
+        grid-template-columns: 5.5em minmax(0, 1fr);
+        padding-block: 6pt;
+    }
+
+    .channels > div:last-child {
+        border-bottom: 0;
+    }
+
+    .channels dt {
+        font-size: 9.5pt;
+    }
+
+    .channels dd {
+        font-size: 11pt;
+    }
+
+    .colophon {
+        margin-top: 22pt;
+        font-size: 9pt;
     }
 }
