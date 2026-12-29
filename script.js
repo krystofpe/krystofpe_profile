@@ -1,7 +1,7 @@
 /* Krystof Penka, profile page.
-   Small jobs, no libraries: the theme button, colouring Power Fx, the controls on
-   the contact card, the Copy buttons, the "updated" date, and counting which
-   contact links get used. The page works without any of it. */
+   Small jobs, no libraries: the theme button, colouring Power Fx, the Copy buttons,
+   the "updated" date, and counting which contact links get used. The page works
+   without any of it. */
 
 (function () {
     'use strict';
@@ -107,97 +107,6 @@
             runStatus.textContent = 'The condition is true. Opening an email to krystof.penka@outlook.com.';
             runStatus.classList.add('is-running');
         });
-    }
-
-    /* ---------- Controls on the contact card ---------- */
-
-    var device = document.getElementById('device');
-    var pop = document.getElementById('fx-pop');
-    var popProp = document.getElementById('fx-pop-prop');
-    var popCode = document.getElementById('fx-pop-code');
-    var controls = device ? Array.prototype.slice.call(device.querySelectorAll('.ctl')) : [];
-    var shown = null;    // the control whose formula is on screen
-    var pinned = null;   // the control the visitor clicked or tapped
-    var touched = false; // has the visitor used the card yet?
-
-    /* The formula goes below the control. It goes above it when the control asks for that
-       (data-pop="above" in index.html, where "below" would cut through a line of text)
-       or when there is no room left on the phone. data-gap is the distance in pixels. */
-    function place(control) {
-        var unit = device.offsetWidth / 557;
-        var deviceTop = device.getBoundingClientRect().top;
-        // the part you see: the control without the extra room it has for fingers
-        var top = control.getBoundingClientRect().top - deviceTop + parseFloat(getComputedStyle(control).paddingTop);
-        var bottom = top + parseFloat(control.style.getPropertyValue('--h')) * unit;
-        var gap = parseFloat(control.dataset.gap) || 15;
-        var above = control.dataset.pop === 'above' || bottom + gap + pop.offsetHeight >= device.offsetHeight - 6;
-        pop.style.top = above ? 'auto' : (bottom + gap) + 'px';
-        pop.style.bottom = above ? (device.offsetHeight - top + gap) + 'px' : 'auto';
-    }
-
-    function show(control) {
-        if (control === shown) { return; }
-        if (shown) { shown.classList.remove('is-selected'); }
-        shown = control;
-        if (!control) {
-            pop.classList.remove('is-open');
-            return;
-        }
-        control.classList.add('is-selected');
-        popProp.textContent = control.dataset.name + '.' + control.dataset.prop;
-        popCode.innerHTML = colourFx(control.dataset.fx);
-        place(control);
-        pop.classList.add('is-open');
-    }
-
-    controls.forEach(function (control) {
-        control.addEventListener('pointerenter', function (event) {
-            if (event.pointerType === 'mouse') { touched = true; show(control); }
-        });
-        control.addEventListener('pointerleave', function (event) {
-            if (event.pointerType === 'mouse') { show(pinned); }
-        });
-        control.addEventListener('focus', function () { touched = true; show(control); });
-        control.addEventListener('blur', function () { show(pinned); });
-        control.addEventListener('click', function () {
-            touched = true;
-            pinned = (pinned === control && control.tagName === 'BUTTON') ? null : control;
-            show(pinned);
-        });
-    });
-
-    if (device) {
-        document.addEventListener('click', function (event) {
-            if (!event.target.closest || !event.target.closest('.ctl')) {
-                pinned = null;
-                show(null);
-            }
-        });
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape') { pinned = null; show(null); }
-        });
-        window.addEventListener('resize', function () {
-            if (shown) { place(shown); }
-        });
-
-        /* A short demo on the first visit only, so newcomers learn the card can be
-           inspected. Skipped for people who asked their device for less motion. */
-        var demoControl = device.querySelector('[data-name="lblName"]');
-        if (!recall('cardHint') && !calmMotion.matches && demoControl && 'IntersectionObserver' in window) {
-            var observer = new IntersectionObserver(function (entries) {
-                if (!entries[0].isIntersecting) { return; }
-                observer.disconnect();
-                setTimeout(function () {
-                    if (touched) { return; }
-                    remember('cardHint', '1');
-                    show(demoControl);
-                    setTimeout(function () {
-                        if (!touched && shown === demoControl) { show(null); }
-                    }, 2600);
-                }, 1300);
-            }, { threshold: 0.6 });
-            observer.observe(device);
-        }
     }
 
     /* ---------- Copy buttons ---------- */

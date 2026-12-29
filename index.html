@@ -165,63 +165,37 @@
 
         <!--
             The contact card, rebuilt from phone_mockup.png as real text and pictures so it stays sharp.
-            Each .ctl is one "control" of the card. Its place and size (--x --y --w --h) are in pixels
+            Each .ctl is one piece of the card. Its place and size (--x --y --w --h) are in pixels
             of a 537 x 1158 screen, and the CSS scales them with the phone.
-            data-pop="above" and data-gap say where the formula pops up (default: 15px below), chosen
-            so that it never cuts through a line of text on the card.
+            Three pieces are links: the phone number, the address and the QR code (it saves the contact).
         -->
         <aside class="canvas" aria-label="Contact card">
-            <div class="tile">
-                <div class="device" id="device">
-                    <div class="phone">
-                        <div class="screen" translate="no">
-                            <button class="ctl" type="button" style="--x:171; --y:105; --w:242; --h:213; --off-b:0px"
-                                data-name="imgPhoto" data-prop="Image" data-fx='krystof_penka.photo' data-pop="above"
-                                aria-label="Photo of Krystof Penka: show its formula">
-                                <img src="img/card-photo.webp" width="242" height="213" alt="">
-                            </button>
-                            <button class="ctl ctl-text" type="button"
-                                style="--x:182; --y:322; --w:173; --h:30; --hit-t:14; --fs:24; --fw:600"
-                                data-name="lblName" data-prop="Text" data-fx='"Krystof Penka"' data-gap="18"
-                                aria-label="Krystof Penka: show the formula of this label">Krystof Penka</button>
-                            <button class="ctl ctl-text" type="button"
-                                style="--x:85; --y:352; --w:367; --h:30; --hit-b:14; --fs:18; --fw:358"
-                                data-name="lblRole" data-prop="Text" data-fx='"AI, Azure &amp; Power Platform Developer"'
-                                aria-label="AI, Azure &amp; Power Platform Developer: show the formula of this label">AI,
-                                Azure &amp; Power Platform Developer</button>
-                            <button class="ctl" type="button" style="--x:83; --y:429; --w:367; --h:203"
-                                data-name="galStack" data-prop="Items" data-fx='Filter(PowerPlatform, UsedByKrystof)'
-                                aria-label="Eight Power Platform product icons: show their formula">
-                                <img src="img/card-apps.webp" width="367" height="203" alt="">
-                            </button>
-                            <a class="ctl ctl-text" href="tel:+420722773667"
-                                style="--x:176; --y:684; --w:185; --h:39; --hit-t:10; --fs:20; --fw:400; --nudge:0em"
-                                data-name="lblPhone" data-prop="OnSelect" data-pop="above" data-gap="18"
-                                data-fx='Launch("tel:" &amp; krystof_penka.phone)' data-cta="call_card">+420 722 773
-                                667</a>
-                            <a class="ctl ctl-text" href="mailto:krystof.penka@outlook.com"
-                                style="--x:129; --y:725; --w:279; --h:39; --hit-b:10; --fs:20; --fw:400"
-                                data-name="lblMail" data-prop="OnSelect" data-gap="9"
-                                data-fx='Launch("mailto:" &amp; krystof_penka.mail)'
-                                data-cta="email_card">krystof.penka@outlook.com</a>
-                            <a class="ctl" href="krystof-penka.vcf" style="--x:139.4; --y:790.4; --w:260.1; --h:260.1"
-                                data-name="imgQR" data-prop="OnSelect" data-pop="above" data-gap="12"
-                                data-fx='Download("krystof-penka.vcf")' data-cta="vcard_card"
-                                aria-label="QR code with the contact details: save contact">
-                                <img src="img/card-qr.svg" width="260" height="260" alt="">
-                            </a>
+            <div class="device">
+                <div class="phone">
+                    <div class="screen" translate="no">
+                        <div class="ctl" style="--x:171; --y:105; --w:242; --h:213">
+                            <img src="img/card-photo.webp" width="242" height="213" alt="Portrait of Krystof Penka">
                         </div>
-                    </div>
-
-                    <div class="fx-pop" id="fx-pop" role="status" translate="no">
-                        <span class="fx-label"><span class="fx-glyph" aria-hidden="true">fx</span><span
-                                id="fx-pop-prop">lblName.Text</span></span>
-                        <code class="fx-code" id="fx-pop-code"></code>
+                        <p class="ctl ctl-text" style="--x:182; --y:322; --w:173; --h:30; --fs:24; --fw:600">Krystof Penka</p>
+                        <p class="ctl ctl-text" style="--x:85; --y:352; --w:367; --h:30; --fs:18; --fw:358">AI, Azure &amp; Power Platform Developer</p>
+                        <div class="ctl" style="--x:83; --y:429; --w:367; --h:203">
+                            <img src="img/card-apps.webp" width="367" height="203" alt="Eight Power Platform product icons">
+                        </div>
+                        <a class="ctl ctl-text" href="tel:+420722773667"
+                            style="--x:176; --y:684; --w:185; --h:39; --hit-t:10; --fs:20; --fw:400; --nudge:0em"
+                            data-cta="call_card">+420 722 773 667</a>
+                        <a class="ctl ctl-text" href="mailto:krystof.penka@outlook.com"
+                            style="--x:129; --y:725; --w:279; --h:39; --hit-b:10; --fs:20; --fw:400"
+                            data-cta="email_card">krystof.penka@outlook.com</a>
+                        <a class="ctl" href="krystof-penka.vcf" style="--x:139.4; --y:790.4; --w:260.1; --h:260.1"
+                            data-cta="vcard_card" title="Save contact"
+                            aria-label="QR code with the contact details: save contact">
+                            <img src="img/card-qr.svg" width="260" height="260" alt="">
+                        </a>
                     </div>
                 </div>
             </div>
-            <p class="canvas-note"><span class="on-screen">Hover or tap the card to see its formulas.</span><span
-                    class="on-paper">Scan the code to save the contact.</span></p>
+            <p class="canvas-note">Scan the code to save the contact.</p>
         </aside>
 
         <!--

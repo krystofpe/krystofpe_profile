@@ -74,7 +74,6 @@
     --paper: #FCFCFD;
     --panel: #F0F0F3;
     --panel-ring: rgb(0 0 0 / .05);
-    --surface: #FFFFFF;
     --line: #D9D9E0;
     --ink: #1C2024;
     --ink-soft: #60646C;
@@ -105,8 +104,8 @@
     --t-bool: #37598F;
     --t-quiet: #60646C;
 
-    --shadow-float: 0 0 0 1px rgb(0 0 0 / .07), 0 2px 4px -1px rgb(28 32 36 / .08), 0 14px 30px -8px rgb(28 32 36 / .2);
-    --shadow-phone: 0 0 0 1px rgb(0 0 0 / .12), 0 2px 4px rgb(28 32 36 / .1), 0 18px 30px -12px rgb(28 32 36 / .3), 0 44px 60px -30px rgb(28 32 36 / .3);
+    /* the phone stands on the page: a soft shadow under it, no line around it */
+    --shadow-phone: 0 2px 4px rgb(28 32 36 / .1), 0 18px 30px -12px rgb(28 32 36 / .3), 0 44px 60px -30px rgb(28 32 36 / .3);
 
     --font-sans: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
     --font-mono: "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace;
@@ -122,7 +121,6 @@
         --paper: #111113;
         --panel: #1A1B1E;
         --panel-ring: rgb(255 255 255 / .07);
-        --surface: #24262A;
         --line: #2E3135;
         --ink: #EDEEF0;
         --ink-soft: #B0B4BA;
@@ -134,7 +132,7 @@
         --cta-bg-hover: #D3DAE5;
         --cta-ink: #141B29;
 
-        --bezel: #060607;
+        --bezel: #2A2C31;
 
         --band: #1A1B1E;
 
@@ -143,8 +141,7 @@
         --t-bool: #A3B9DC;
         --t-quiet: #9BA1AB;
 
-        --shadow-float: 0 0 0 1px rgb(255 255 255 / .1), 0 14px 30px -8px rgb(0 0 0 / .65);
-        --shadow-phone: 0 0 0 1px rgb(255 255 255 / .16), 0 30px 50px -20px rgb(0 0 0 / .8);
+        --shadow-phone: 0 30px 50px -20px rgb(0 0 0 / .8);
     }
 }
 
@@ -298,7 +295,7 @@ a[href^="tel:"] {
     cursor: pointer;
 }
 
-/* the theme button and the hint under the card need script.js, so they only show when it runs */
+/* the theme button needs script.js, so it only shows when it runs */
 .js .theme-toggle {
     display: grid;
 }
@@ -505,39 +502,26 @@ h1 {
     font-size: 1rem;
 }
 
-/* ---------- Contact card: a drawn phone on a flat tile ---------- */
+/* ---------- Contact card: a drawn phone, standing on the page ---------- */
 
 .canvas {
     grid-area: canvas;
     position: sticky;
     top: 20px;
-    /* In a low window (a small laptop) the space around the phone shrinks first,
-       so the phone itself can stay larger. */
-    --canvas-pad: clamp(10px, 9.6vh - 50px, 44px);
-    --tile-pad: clamp(16px, 5.6vh - 20px, 30px);
-    padding-top: var(--canvas-pad);
-}
-
-/* The tile and the formula panel are the same kind of surface. */
-.tile,
-.editor {
-    background: var(--panel);
-    box-shadow: inset 0 0 0 1px var(--panel-ring);
-}
-
-.tile {
     display: grid;
     justify-items: center;
-    padding: var(--tile-pad) clamp(20px, 2.6vw, 30px);
-    border-radius: 28px;
+    /* In a low window (a small laptop) the space above the phone shrinks first,
+       so the phone itself can stay larger. */
+    --canvas-pad: clamp(26px, 15.2vh - 70px, 74px);
+    padding-top: var(--canvas-pad);
 }
 
 .device {
     position: relative;
     container-type: inline-size;
     /* Never taller than the window, so the whole card is visible at once:
-       115px is the header above the tile plus the line of text below it. */
-    width: min(100%, 320px, calc((100dvh - 115px - var(--canvas-pad) - 2 * var(--tile-pad)) * .4728));
+       103px is the header above the phone plus some air below it. */
+    width: min(100%, 340px, calc((100dvh - 103px - var(--canvas-pad)) * .4728));
     min-width: 212px;
     aspect-ratio: 557 / 1178;
 }
@@ -561,22 +545,18 @@ h1 {
     background: #fff;
     color: #000;
     font-family: "Open Sans", "Segoe UI", system-ui, sans-serif;
-    /* the card is white in both themes, so its selection boxes keep the blue that shows on white */
+    /* the card is white in both themes, so the focus ring keeps the blue that shows on white */
     --select: #3F6AB5;
 }
 
-/* A control on the card. Place and size come from --x --y --w --h.
-   --hit-t and --hit-b make it easier to tap, upwards or downwards, without moving
-   what you see. On a small phone they grow a little more (--short), so that every
-   control stays at least 24px tall. */
+/* A piece of the card. Place and size come from --x --y --w --h.
+   On the links, --hit-t and --hit-b make them easier to tap, upwards or downwards,
+   without moving what you see. On a small phone they grow a little more (--short),
+   so that every link stays at least 24px tall. */
 .ctl {
     --short: max(0px, 24px - (var(--h) + var(--hit-t, 0) + var(--hit-b, 0)) * var(--u));
     --pt: calc(var(--hit-t, 0) * var(--u) + var(--short) * min(1, var(--hit-t, 0)));
     --pb: calc(var(--hit-b, 0) * var(--u) + var(--short) * min(1, var(--hit-b, 0)));
-    /* how far the selection box stands off the control
-       (--off-t and --off-b in index.html change that for the top or the bottom of one control) */
-    --off-x: 5px;
-    --off-y: 5px;
     position: absolute;
     left: calc(var(--x) * var(--u));
     top: calc(var(--y) * var(--u) - var(--pt));
@@ -584,22 +564,8 @@ h1 {
     height: calc(var(--h) * var(--u) + var(--pt) + var(--pb));
     margin: 0;
     padding: var(--pt) 0 var(--pb);
-    border: 0;
-    border-radius: 0;
-    background: none;
     color: inherit;
-    font: inherit;
     text-decoration: none;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.ctl:hover {
-    color: inherit;
-}
-
-.ctl:focus-visible {
-    outline: none;
 }
 
 .ctl img {
@@ -608,9 +574,6 @@ h1 {
 }
 
 .ctl-text {
-    /* lines of text sit close together: their box hugs them, so it never touches the next line */
-    --off-x: 7px;
-    --off-y: 0px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -622,74 +585,30 @@ h1 {
     white-space: nowrap;
 }
 
-/* selection box */
-.ctl::before {
-    content: "";
-    position: absolute;
-    inset: calc(var(--pt) - var(--off-t, var(--off-y))) calc(0px - var(--off-x)) calc(var(--pb) - var(--off-b, var(--off-y)));
-    border: 1.5px solid var(--select);
-    opacity: 0;
+/* Three pieces are links: the phone number, the address and the code.
+   They behave like any link: underlined when pointed at, ringed when reached by keyboard. */
+a.ctl:hover {
+    color: inherit;
 }
 
-/* eight handles, each centred on the line of the box; they get smaller with the phone */
-.ctl::after {
-    --hs: clamp(6px, calc(14 * var(--u)), 8px);
-    --handle: radial-gradient(circle closest-side, #fff 0 47%, var(--select) 60% 85%, transparent 97%);
-    --handle-mid: var(--handle);
-    content: "";
-    position: absolute;
-    inset: calc(var(--pt) - var(--off-t, var(--off-y)) + .75px - var(--hs) / 2) calc(.75px - var(--hs) / 2 - var(--off-x)) calc(var(--pb) - var(--off-b, var(--off-y)) + .75px - var(--hs) / 2);
-    opacity: 0;
-    background:
-        var(--handle) 0 0, var(--handle-mid) 50% 0, var(--handle) 100% 0,
-        var(--handle) 0 50%, var(--handle) 100% 50%,
-        var(--handle) 0 100%, var(--handle-mid) 50% 100%, var(--handle) 100% 100%;
-    background-size: var(--hs) var(--hs);
-    background-repeat: no-repeat;
+a.ctl-text:hover {
+    text-decoration: underline;
+    text-decoration-thickness: max(1px, .06em);
 }
 
-/* a line of text gets six: one in the middle of its top or bottom edge would sit on the letters */
-.ctl-text::after {
-    --handle-mid: none;
+a.ctl:focus-visible {
+    outline-offset: 1px;
 }
 
-/* selected by script.js on hover or tap; the keyboard focus works without it */
-.ctl.is-selected::before,
-.ctl.is-selected::after,
-.ctl:focus-visible::before,
-.ctl:focus-visible::after {
-    opacity: 1;
-}
-
-.ctl:focus-visible::before {
-    border-width: 2px;
-}
-
-/* the formula that pops up next to a selected control */
-.fx-pop {
-    position: absolute;
-    z-index: 3;
-    left: 50%;
-    width: max-content;
-    max-width: max(calc(100% + 36px), 272px);
-    translate: -50% 4px;
-    display: grid;
-    gap: 7px;
-    padding: 10px 12px 11px;
-    border-radius: 12px;
-    background: var(--surface);
-    color: var(--ink);
-    box-shadow: var(--shadow-float);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity .14s ease, translate .14s ease, visibility .14s;
-}
-
-.fx-pop.is-open {
-    opacity: 1;
-    visibility: visible;
-    translate: -50% 0;
+/* a line under the card, for the printed page only */
+.canvas-note {
+    display: none;
+    margin: .75rem auto 0;
+    font-size: .9375rem;
+    line-height: 1.4;
+    text-align: center;
+    color: var(--ink-soft);
+    text-wrap: balance;
 }
 
 /* "fx" and the name of the property, as in the formula bar of Power Apps Studio */
@@ -706,34 +625,7 @@ h1 {
     color: var(--select);
 }
 
-.fx-code {
-    display: block;
-    /* shrinks with the phone so a formula stays on one line */
-    font: 450 clamp(11px, 3.9cqi, 13px)/1.45 var(--font-mono);
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-
-.canvas-note {
-    display: none;
-    margin: .75rem auto 0;
-    font-size: .9375rem;
-    line-height: 1.4;
-    text-align: center;
-    color: var(--ink-soft);
-    text-wrap: balance;
-}
-
-.js .canvas-note {
-    display: block;
-}
-
-/* the line under the card has a second wording for a printed page */
-.on-paper {
-    display: none;
-}
-
-/* formula colours, shared by the pop-up and the big panel */
+/* formula colours of the big panel */
 .t-fn { color: var(--t-fn); }
 .t-string { color: var(--t-string); }
 .t-bool { color: var(--t-bool); }
@@ -817,6 +709,8 @@ h2 {
     container-type: inline-size;
     border-radius: 20px;
     overflow: hidden;
+    background: var(--panel);
+    box-shadow: inset 0 0 0 1px var(--panel-ring);
 }
 
 .editor-bar {
@@ -1072,11 +966,7 @@ h2 {
 
     .canvas {
         position: static;
-        padding-top: 48px;
-    }
-
-    .tile {
-        padding-block: 32px;
+        padding-top: 56px;
     }
 
     .device {
@@ -1211,16 +1101,9 @@ h2 {
     .copy,
     .run,
     .editor-status,
-    .fx-pop,
     .contact .btn,
-    .on-screen,
     .screen-only {
         display: none !important;
-    }
-
-    .ctl::before,
-    .ctl::after {
-        content: none;
     }
 
     /* the profile on the left and the card on the right, in the same proportion on any paper */
@@ -1275,13 +1158,6 @@ h2 {
         break-inside: avoid;
     }
 
-    .tile {
-        display: block;
-        padding: 0;
-        background: none;
-        box-shadow: none;
-    }
-
     .device {
         width: 100%;
         min-width: 0;
@@ -1295,14 +1171,10 @@ h2 {
         box-shadow: none;
     }
 
-    .canvas .canvas-note {
+    .canvas-note {
         display: block;
         margin-top: 8pt;
         font-size: 9.5pt;
-    }
-
-    .on-paper {
-        display: inline;
     }
 
     /* what I work with goes under the profile and the card, on the same sheet */
