@@ -1,7 +1,7 @@
 /* ==========================================================================
    Krystof Penka, profile page
-   Contents: fonts, colours, base, header, intro, contact card, formula panel,
-   selected work, contact, small screens, motion, paper
+   Contents: fonts, colours, base, header, intro, contact card, what I work with,
+   formula panel, selected work, contact, small screens, motion, paper
    ========================================================================== */
 
 /* ---------- Fonts (hosted here, nothing loaded from other sites) ---------- */
@@ -317,13 +317,14 @@ a[href^="tel:"] {
     rotate: 180deg;
 }
 
-/* ---------- Stage: intro and formula on the left, the card on the right ---------- */
+/* ---------- Stage: the text on the left, the card on the right ---------- */
 
 .stage {
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(300px, 31vw, 392px);
     grid-template-areas:
         "intro   canvas"
+        "stack   canvas"
         "formula canvas";
     column-gap: clamp(32px, 6vw, 96px);
     align-items: start;
@@ -333,6 +334,8 @@ a[href^="tel:"] {
 
 .intro {
     grid-area: intro;
+    /* the type below is sized from the width of this column (the cqi unit) */
+    container-type: inline-size;
     padding-top: clamp(20px, 12vh - 54px, 72px);
 }
 
@@ -342,11 +345,12 @@ h1 {
     font-weight: inherit;
 }
 
-/* who: one plain sentence */
+/* who: one plain sentence, on one line wherever the column is wide enough for it */
 .h1-hello {
     display: block;
     max-width: 30em;
     font-size: clamp(1.1875rem, 1rem + .75vw, 1.5rem);
+    font-size: clamp(1.1875rem, 3.2cqi, 1.5rem);
     font-weight: 500;
     line-height: 1.3;
     letter-spacing: -.008em;
@@ -360,11 +364,20 @@ h1 {
     /* grows with the width of the window, but holds back in a low one (a small laptop),
        so the buttons and the address below it still fit on the first screen */
     font-size: clamp(2.625rem, min(1.05rem + 6vw, 12.5vh), 5.75rem);
+    /* and never wider than the column: the longest of its three lines has to fit */
+    font-size: min(clamp(2.625rem, min(1.05rem + 6vw, 12.5vh), 5.75rem), 13.7cqi);
     font-weight: 800;
     font-stretch: 87%;
+    /* the display cut of the typeface at every size, so the lines break the same on a phone */
+    font-variation-settings: "opsz" 96;
     line-height: .96;
     letter-spacing: -.016em;
     text-wrap: balance;
+}
+
+/* one thing I build on each line */
+.h1-claim span {
+    display: block;
 }
 
 /* three short lines of what that means */
@@ -373,6 +386,7 @@ h1 {
     padding: 0;
     list-style: none;
     font-size: clamp(1.125rem, 1rem + .45vw, 1.3125rem);
+    font-size: clamp(1.125rem, 3.45cqi, 1.3125rem);
     line-height: 1.35;
     color: var(--ink-soft);
 }
@@ -726,10 +740,11 @@ h1 {
 .t-comment,
 .t-op { color: var(--t-quiet); }
 
-/* ---------- Formula panel ---------- */
+/* ---------- What I work with: one row per area ---------- */
 
-.formula {
-    grid-area: formula;
+.stack {
+    grid-area: stack;
+    container-type: inline-size;
     margin-top: clamp(56px, 10vh, 104px);
 }
 
@@ -743,9 +758,63 @@ h2 {
     text-wrap: balance;
 }
 
+.areas {
+    margin-top: 1.5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+/* the name of the area on the left, the kind of work and the tools on the right */
+.area {
+    display: grid;
+    grid-template-columns: 8.5em minmax(0, 1fr);
+    gap: .25rem 1rem;
+    padding-block: 1.125rem 1.25rem;
+    border-top: 1px solid var(--line);
+}
+
+.area h3,
+.area p {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+}
+
+/* a short text splits into lines of about the same length: no word left on its own */
+.area p {
+    text-wrap: balance;
+}
+
+.area h3 {
+    font-weight: 700;
+    letter-spacing: -.005em;
+}
+
+.area p + p {
+    margin-top: .5rem;
+}
+
+/* the tools by name, for anyone scanning for one */
+.area .tools {
+    font-size: .9375rem;
+    color: var(--ink-soft);
+}
+
+/* in a narrow column the name goes above the text */
+@container (max-width: 520px) {
+    .area {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- Formula panel ---------- */
+
+.formula {
+    grid-area: formula;
+    margin-top: clamp(56px, 10vh, 104px);
+}
+
 .editor {
     container-type: inline-size;
-    margin-top: 1.5rem;
     border-radius: 20px;
     overflow: hidden;
 }
@@ -997,6 +1066,7 @@ h2 {
         grid-template-areas:
             "intro"
             "canvas"
+            "stack"
             "formula";
     }
 
@@ -1065,6 +1135,24 @@ h2 {
     }
 }
 
+/* On the smallest phones the bar of the formula panel gets tighter, so that the
+   Run button stays inside the panel. */
+@media (max-width: 345px) {
+    .editor-bar {
+        gap: 8px;
+        padding-left: 10px;
+    }
+
+    .editor-bar .fx-label {
+        font-size: 12px;
+    }
+
+    .run {
+        gap: 6px;
+        padding: 0 10px 0 8px;
+    }
+}
+
 /* ---------- Motion ----------
    Nothing moves on its own. Hover and press answer quickly, and changing the
    theme cross-fades (script.js asks the browser for that). */
@@ -1089,8 +1177,9 @@ h2 {
 
 /* ---------- Paper ----------
    Printed, or saved as a PDF, the page is two sheets: the profile with the contact
-   card (its QR code works on paper too), then the formula and the contact details.
-   Always in the light colours, and without anything that needs a click. */
+   card (its QR code works on paper too) and what I work with, then the formula and
+   the contact details. Always in the light colours, and without anything that needs
+   a click. */
 
 @page {
     margin: 15mm;
@@ -1142,8 +1231,8 @@ h2 {
     .intro {
         float: left;
         container-type: inline-size;
-        width: 58%;
-        margin-bottom: 26pt;
+        width: 64%;
+        margin-bottom: 22pt;
         padding-top: 0;
         break-inside: avoid;
     }
@@ -1156,12 +1245,14 @@ h2 {
     .h1-claim {
         margin-top: 8pt;
         font-size: 40pt;
-        font-size: min(40pt, 15cqi);
+        font-size: min(40pt, 13.7cqi);
     }
 
+    /* each of the three on one line of the column, unless the paper is too small for that */
     .does {
         margin-top: 18pt;
-        font-size: 12pt;
+        font-size: 10.5pt;
+        font-size: clamp(9pt, 3.45cqi, 12pt);
     }
 
     .direct {
@@ -1178,8 +1269,8 @@ h2 {
     .canvas {
         float: right;
         position: static;
-        width: 36%;
-        margin-bottom: 26pt;
+        width: 30%;
+        margin-bottom: 22pt;
         padding-top: 0;
         break-inside: avoid;
     }
@@ -1214,11 +1305,10 @@ h2 {
         display: inline;
     }
 
-    /* the formula stays in one piece, so it starts the second sheet */
-    .formula {
+    /* what I work with goes under the profile and the card, on the same sheet */
+    .stack {
         clear: both;
         margin-top: 0;
-        break-inside: avoid;
     }
 
     h2 {
@@ -1226,9 +1316,40 @@ h2 {
         break-after: avoid;
     }
 
+    .areas {
+        margin-top: 8pt;
+    }
+
+    .area {
+        grid-template-columns: 30mm minmax(0, 1fr);
+        padding-block: 6pt 7pt;
+        break-inside: avoid;
+    }
+
+    .area h3,
+    .area p {
+        font-size: 10pt;
+        line-height: 1.4;
+    }
+
+    .area p + p {
+        margin-top: 3pt;
+    }
+
+    .area .tools {
+        font-size: 9pt;
+    }
+
+    /* the formula starts the second sheet and stays in one piece */
+    .formula {
+        margin-top: 0;
+        break-before: page;
+        break-inside: avoid;
+    }
+
     .editor {
         max-width: 140mm;
-        margin: 12pt 0 0;
+        margin: 0;
         border: 1px solid var(--line);
         border-radius: 10pt;
         background: none;
